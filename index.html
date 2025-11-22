@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Can-Trol Environmental Systems - Leading supplier of clean rooms, environmental chambers, and stability chambers in Canada">
+    <title>Can-Trol Environmental Systems | Clean Rooms & Environmental Chambers</title>
+    <style>
+        :root {
+            --primary: #d60045;  /* Blue */
+            --secondary: #b70045; /* Red */
+            --accent: #0069b0;   /* White accent */
+            --light: #f8f9fa;
+            --dark: #333333;
+            --text-light: #ffffff;
+            --text-dark: #0069b0;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+        header {
+            background: var(--primary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--text-light);
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--secondary);
+        }
+        .hero {
+            background: linear-gradient(rgba(0,105,176,0.8), rgba(0,105,176,0.8)), url('https://www.cantrolenvironmental.com/wp-content/uploads/2020/11/team-min.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: 8rem 0;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--text-light);
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        .btn:hover {
+            background: #9c003a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(183,0,69,0.3);
+        }
+        section {
+            padding: 5rem 0;
+        }
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            color: var(--primary);
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+        }
+        .about-img {
+            display: block;
+            width: 100%;
+            max-width: 1000px;
+            margin: 3rem auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+        .service-card {
+            background: var(--light);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--secondary);
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        .service-card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        .about-block {
+            background: var(--light);
+            padding: 4rem;
+            border-radius: 8px;
+            margin: 3rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .about-block p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        .contact-block {
+            background: var(--light);
+            padding: 4rem;
+            border-radius: 8px;
+            margin: 3rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .contact-info {
+            margin: 2rem 0;
+            font-size: 1.2rem;
+        }
+        .contact-info p {
+            margin-bottom: 1rem;
+        }
+        .map {
+            height: 450px;
+            margin: 3rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        footer {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 4rem 0 2rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-section p {
+            margin-bottom: 1rem;
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                margin-top: 1.5rem;
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero {
+                padding: 5rem 0;
+            }
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            section {
+                padding: 3rem 0;
+            }
+            .about-block, .contact-block {
+                padding: 2rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">CAN-TROL <span>Environmental</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Environmental Control Solutions</h2>
+            <p>Specialized environmental chambers for healthcare, pharmaceutical, and research applications</p>
+            <a href="#contact" class="btn">Contact Our Experts</a>
+        </div>
+    </section>
+
+    <section id="about" class="container">
+        <h2>About Us</h2>
+        <div class="about-block">
+            <p>CAN-TROL Environmental systems is a leading supplier of controlled environmental rooms. With over 30 years of experience in the design, manufacture, installation, commission and service of specialized environmental chambers.</p>
+            <p>We service organizations in the healthcare, institutional, pharmaceutical, industrial, food sciences and research fields, including others who require effective and reliable stability chambers, environmental chambers, cold rooms and more.</p>
+        </div>
+<h1>Enhance Testing Precision with a Professional Environmental Chamber</h1>
+
+<p>
+In modern scientific research, manufacturing, and industrial applications, controlled testing environments are crucial for obtaining accurate and reliable results. A professional <a href="https://www.cantrolenvironmental.com/products/controlled-environment/" title="environmental chamber">environmental chamber</a> from Cantrol Environmental provides precisely regulated conditions, allowing researchers and engineers to simulate a wide range of environmental variables. From temperature and humidity to pressure and lighting, these chambers are essential tools for testing the durability, performance, and reliability of products under controlled conditions, ensuring compliance with industry standards and accelerating innovation.
+</p>
+        <img src="https://cantrolenvironmental.com/wp-content/uploads/2025/10/key-applications-in-sports-science.webp" alt="Can-Trol Environmental Team" class="about-img">
+<h2>What is an Environmental Chamber?</h2>
+<p>
+An environmental chamber is a specialized testing unit designed to replicate specific environmental conditions in a controlled manner. It allows for the simulation of various factors such as extreme temperatures, humidity, vibration, and corrosive environments. Cantrol Environmental’s chambers are engineered to provide precision control, uniformity, and repeatability, which are essential for accurate testing. These chambers are widely used in industries such as electronics, pharmaceuticals, aerospace, automotive, and material science, where rigorous testing is necessary to ensure product reliability and performance under different environmental stressors.
+</p>
+
+<h2>Key Features of Environmental Chambers</h2>
+<p>
+Modern environmental chambers are equipped with advanced features that enable precise control over testing conditions. Key features include:
+</p>
+
+<ul>
+  <li><strong>Temperature Control:</strong> Maintains a consistent temperature range for simulating extreme hot or cold conditions.</li>
+  <li><strong>Humidity Regulation:</strong> Controls moisture levels to assess the effects of humidity on materials and components.</li>
+  <li><strong>Programmable Cycles:</strong> Allows users to simulate varying conditions over specific time periods, enhancing testing flexibility.</li>
+  <li><strong>Data Logging and Monitoring:</strong> Provides accurate tracking and recording of environmental parameters for documentation and analysis.</li>
+  <li><strong>Safety Features:</strong> Includes alarms and automatic shutdowns to protect both the equipment and test samples.</li>
+  <li><strong>Customizable Configurations:</strong> Chambers can be tailored to meet specific testing needs and space requirements.</li>
+</ul>
+
+<h2>Applications of Environmental Chambers</h2>
+<p>
+Environmental chambers have a wide range of applications across multiple industries. Key applications include:
+</p>
+
+<ul>
+  <li><strong>Electronics Testing:</strong> Ensures that electronic devices perform reliably under different temperature and humidity conditions.</li>
+  <li><strong>Pharmaceutical Stability:</strong> Used to evaluate the shelf life and stability of drugs and medical products.</li>
+  <li><strong>Material Research:</strong> Tests materials for durability, corrosion resistance, and performance under environmental stress.</li>
+  <li><strong>Aerospace and Automotive:</strong> Simulates extreme conditions such as high altitudes, temperature fluctuations, and vibration for vehicle and aircraft components.</li>
+  <li><strong>Food and Agriculture:</strong> Assesses the impact of environmental conditions on crops, seeds, and packaged food products.</li>
+</ul>
+
+<h2>Benefits of Using an Environmental Chamber</h2>
+<p>
+Utilizing an environmental chamber offers several key benefits for research, development, and quality assurance:
+</p>
+
+<ul>
+  <li><strong>Controlled Testing:</strong> Provides a reliable and repeatable environment for accurate testing and evaluation.</li>
+  <li><strong>Compliance with Standards:</strong> Ensures that products meet industry-specific regulations and quality standards.</li>
+  <li><strong>Enhanced Product Reliability:</strong> Identifies weaknesses and failure points before products reach the market, reducing recalls and improving safety.</li>
+  <li><strong>Research and Development:</strong> Accelerates innovation by enabling experimentation under precise conditions.</li>
+  <li><strong>Cost Savings:</strong> Minimizes the need for field testing, reduces material waste, and helps prevent costly product failures.</li>
+</ul>
+
+<h2>Why Choose Cantrol Environmental Chambers?</h2>
+<p>
+Cantrol Environmental is a trusted provider of high-quality environmental chambers designed to meet the demands of modern research and industrial testing. Their chambers are engineered for precision, reliability, and durability, ensuring accurate and repeatable results every time. Cantrol Environmental offers customizable solutions, expert support, and ongoing maintenance to help clients achieve their testing objectives efficiently. By leveraging advanced technology and industry expertise, Cantrol Environmental ensures that every testing project is conducted under the most precise and controlled conditions possible.
+</p>
+
+<h2>Conclusion</h2>
+<p>
+An environmental chamber from Cantrol Environmental is an essential tool for industries requiring precise and controlled testing conditions. By simulating various environmental factors such as temperature, humidity, and pressure, these chambers enable businesses to ensure product reliability, comply with regulations, and accelerate research and development. Investing in a high-quality environmental chamber ensures accurate, repeatable results, improved product performance, and greater confidence in the quality and durability of tested materials and devices.
+</p>
+    </section>
+
+    <section id="services" class="container">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-snowflake"></i>
+                <h3>Clean Rooms</h3>
+                <p>Controlled environments for sensitive manufacturing and research applications.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-temperature-low"></i>
+                <h3>Cool Rooms</h3>
+                <p>Precision temperature-controlled environments for various industries.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-flask"></i>
+                <h3>Environmental Chambers</h3>
+                <p>Custom chambers for precise environmental condition testing.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-clipboard-check"></i>
+                <h3>Stability Chambers</h3>
+                <p>Chambers designed for pharmaceutical stability testing.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-icicles"></i>
+                <h3>Walk-in Freezers</h3>
+                <p>Large-scale freezer solutions for industrial applications.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Canada Clean Room</h3>
+                <p>Nationwide solutions for clean room requirements.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2>Contact Us</h2>
+        <div class="contact-block">
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem; font-size: 1.2rem;">
+                Contact our team of experts for your environmental control needs
+            </p>
+            <div class="contact-info">
+                <p><strong>Phone:</strong> 905-415-8141</p>
+                <p><strong>Address:</strong> 391 Steelcase Rd W, #22 Markham, ON, L3R 3V9 Canada</p>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="tel:9054158141" class="btn">Call Now</a>
+            </div>
+        </div>
+        <div class="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2878.524719766091!2d-79.3600225!3d43.824217!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4d3667af10b19%3A0xbc05092b6cbe964!2sCan-Trol%20Environmental%20Systems%20Ltd.!5e0!3m2!1sen!2s!4v1749913590250!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Can-Trol</h3>
+                    <p>Leading supplier of controlled environmental rooms with over 30 years of experience in design, manufacture, and service.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Our Services</h3>
+                    <p>Clean Rooms</p>
+                    <p>Cool Rooms</p>
+                    <p>Environmental Chambers</p>
+                    <p>Stability Chambers</p>
+                    <p>Walk-in Freezers</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p>391 Steelcase Rd W, #22</p>
+                    <p>Markham, ON, L3R 3V9</p>
+                    <p>Canada</p>
+                    <p>905-415-8141</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Can-Trol Environmental Systems Ltd. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
